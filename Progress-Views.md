@@ -1,3 +1,25 @@
+### `ActivityIndicator`
+
+A view that shows that a task is in progress.
+
+```swift
+public struct ActivityIndicator: View {
+    public init()
+
+    /// Declares the content and behavior of this view.
+    public var body: some View { get }
+
+    public func animating(_ isAnimating: Bool) → Activity Indicator
+}
+```
+
+Example usage:
+
+```swift
+ActivityIndicator()
+    .animating(true)
+```
+
 ### `ProgressBar`
 
 A linear view that depicts the progress of a task over time.
