@@ -1,1 +1,1 @@
-Thank you for checking out SwiftUIX!
+If you see any issues with the content above, please file an issue [here](https://github.com/SwiftUIX/SwiftUIX/issues).
