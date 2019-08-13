@@ -1,1 +1,1 @@
-If you see any issues with the content above, please file an issue [here](https://github.com/SwiftUIX/SwiftUIX/issues).
+If you see any problems with the content above, please file an issue [here](https://github.com/SwiftUIX/SwiftUIX/issues).
