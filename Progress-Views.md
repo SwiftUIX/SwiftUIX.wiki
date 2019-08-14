@@ -9,7 +9,7 @@ public struct ActivityIndicator: View {
     /// Declares the content and behavior of this view.
     public var body: some View { get }
 
-    public func animated(_ isAnimated: Bool) -> Activity Indicator
+    public func animated(_ isAnimated: Bool) -> ActivityIndicator
 }
 ```
 
