@@ -1,6 +1,6 @@
 ### `TextView`
 
-SwiftUIX offers a port for `UITextView`, exposing an interface similar to that of `TextField`:
+SwiftUIX offers a port for `UITextView` and `NSTextView`, exposing an interface similar to that of `TextField`:
 
 ```swift
 /// A control that displays an editable text interface.
