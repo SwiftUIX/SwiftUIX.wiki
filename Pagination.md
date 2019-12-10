@@ -31,3 +31,17 @@ struct ContentView: View {
     }
 }
 ```
+
+Note that the views must be homogeneous. If you wish to mix multiple view types, ensure that they are erased to `AnyView` via `View.eraseToAnyView()` provided by SwiftUIX:
+
+```swift
+struct ContentView: View {    
+    var body: some View {
+        PaginationView(axis: .horizontal) {
+            ViewTypeOne().eraseToAnyView()
+            ViewTypeTwo().eraseToAnyView()
+            ViewTypeThree().eraseToAnyView()
+        }
+    }
+}
+```
