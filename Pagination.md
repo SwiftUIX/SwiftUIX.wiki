@@ -20,7 +20,7 @@ One notable feature of the port offered by SwiftUIX is that it offers page indic
 
 #### Usage:
 
-```
+```swift
 struct ContentView: View {    
     var body: some View {
         PaginationView(axis: .horizontal) {
