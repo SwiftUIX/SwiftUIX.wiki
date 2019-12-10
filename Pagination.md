@@ -1,6 +1,6 @@
 ### `PaginationView`
 
-SwiftUIX offers a port of `UIPageViewController` via `PaginationView `.
+SwiftUIX offers a port of `UIPageViewController` via `PaginationView`.
 
 ```swift
 /// A view that paginates its children along a given axis.
