@@ -17,3 +17,17 @@ public struct PaginationView<Content: View>: View {
 ```
 
 One notable feature of the port offered by SwiftUIX is that it offers page indicators for both horizontal _and_ vertical pagination. 
+
+#### Usage:
+
+```
+struct ContentView: View {    
+    var body: some View {
+        PaginationView(axis: .horizontal) {
+            Text("One")
+            Text("Two")
+            Text("Three")
+        }
+    }
+}
+```
