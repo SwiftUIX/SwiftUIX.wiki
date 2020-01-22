@@ -43,3 +43,30 @@ struct ContentView: View {
 ```
 
 Whereas changing `shapeType` to `.squircle` would render the default case `Text("Whoa!")`.
+
+A more complex case wherein associated values are present:
+
+```Swift
+enum Foo: Equatable {
+    case bar
+    case baz(String)
+    
+    var bazValue: String? {
+        if case let .baz(value) = self {
+            return value
+        } else {
+            return nil
+        }
+    }
+}
+
+struct ContentView: View {
+    @State var foo: Foo = .baz("test")
+    
+    var body: some View {
+        SwitchOver(foo)
+            .case(.bar) { Text("Bar!") }
+            .case(predicate: { $0.bazValue != nil }) { Text(foo.bazValue!) }
+    }
+}
+```
