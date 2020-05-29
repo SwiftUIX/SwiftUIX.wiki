@@ -2,7 +2,7 @@
 
 A property wrapper type that subscribes to an observable object and invalidates a view whenever the observable object changes.
 
-Usage:
+**Usage**:
 
 ```swift
 struct ContentView: View {
