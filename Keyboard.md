@@ -5,7 +5,7 @@
 @available(iOSApplicationExtension, unavailable)
 public final class Keyboard : ObservableObject {
 
-    public static let main: SwiftUIX.Keyboard
+    public static let main: Keyboard
 
     public var state: State { get set }
 
