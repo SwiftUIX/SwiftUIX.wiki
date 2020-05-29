@@ -1,4 +1,4 @@
-Conditionally hiding views in SwiftUI is a bit obtuse in SwiftUI, currently.
+The way to mark views as hidden in SwiftUI is a bit obtuse, currently.
 
 ```swift
 struct Foo: View {
