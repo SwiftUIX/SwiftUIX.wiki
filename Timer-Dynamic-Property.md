@@ -9,7 +9,7 @@ struct ContentView: View {
     @TimerState(interval: 2) var timeElapsed: Int
     
     var body: some View {
-        Text("\(timeElapsed) second(s) have elapsed")
+        Text("\(timeElapsed * 2) second(s) have elapsed")
     }
 }
 ```
