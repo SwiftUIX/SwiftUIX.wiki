@@ -54,7 +54,7 @@ struct ChildView: View {
 }
 ```
 
-
+## Frequently Asked Questions
 
 ### Why use `dismissSelf()` over `dismiss()`?
 
