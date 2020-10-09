@@ -26,7 +26,7 @@ Here is a simple example of how to present and dismiss a sheet with `DynamicView
 
 ```swift
 struct ContentView: View {
-    @Environment(\.dynamicViewPresenter) var dynamicViewPresenter
+    @Environment(\.presenter) var presenter
     
     var body: some View {
         Button(action: present) {
@@ -35,12 +35,12 @@ struct ContentView: View {
     }
     
     func present() {
-        dynamicViewPresenter!.present(ChildView())
+        presenter!.present(ChildView())
     }
 }
 
 struct ChildView: View {
-    @Environment(\.dynamicViewPresenter) var dynamicViewPresenter
+    @Environment(\. presenter) var presenter
 
     var body: some View {
         Button(action: dismiss) {
@@ -49,7 +49,7 @@ struct ChildView: View {
     }
     
     func dismiss() {
-        dynamicViewPresenter?.dismissSelf()
+        presenter?.dismissSelf()
     }
 }
 ```
@@ -58,12 +58,12 @@ struct ChildView: View {
 
 ### Why use `dismissSelf()` over `dismiss()`?
 
-You'll notice that in `ChildView.dismiss()` - we call `dismissSelf()` rather than `dismiss()` on the `dynamicViewPresenter`. This is because everytime a presenter presents an item - the item itself gets its very own presenter instance, that in turn allows _it_ to present items. `dismissSelf()` is sugar for `dynamicViewPresenter?.presenter?.dismiss()`. 
+You'll notice that in `ChildView.dismiss()` - we call `dismissSelf()` rather than `dismiss()` on the `presenter`. This is because everytime a presenter presents an item - the item itself gets its very own presenter instance, that in turn allows _it_ to present items. `dismissSelf()` is sugar for `dynamicViewPresenter?.presenter?.dismiss()`. 
 
-### Why is `dynamicViewPresenter` optional?
+### Why is `presenter ` optional?
 
 Why is `dynamicViewPresenter` an `Optional`? This is because there is no way to extract the `UIViewController` from a SwiftUI view, in a vanilla setup. For _all_ of this to work, your app's first view controller _must_ be `CocoaHostingController` (SwiftUIX's custom subclass of `UIHostingController`). 
 
-### Why is my `dynamicViewPresenter` `nil`? 
+### Why is my `presenter ` `nil`? 
 
-Note that `dynamicViewPresenter` will **not** be available for sheets presented via the declarative, standard SwiftUI presentation modifiers. This means that any sheets presented via `View.sheet` controlled by a `Binding` will not have a `dynamicViewPresenter` instance attached to them. The reason for this is that SwiftUIX has no way of injecting `CococaHostingController` into the existing sheet API, which is fixed and unoverridable.
+Note that `presenter ` will **not** be available for sheets presented via the declarative, standard SwiftUI presentation modifiers. This means that any sheets presented via `View.sheet` controlled by a `Binding` will not have a `presenter` instance attached to them. The reason for this is that SwiftUIX has no way of injecting `CococaHostingController` into the existing sheet API, which is fixed and unoverridable.
