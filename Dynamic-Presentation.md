@@ -40,7 +40,7 @@ struct ContentView: View {
 }
 
 struct ChildView: View {
-    @Environment(\. presenter) var presenter
+    @Environment(\.presenter) var presenter
 
     var body: some View {
         Button(action: dismiss) {
