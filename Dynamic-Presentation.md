@@ -64,6 +64,6 @@ You'll notice that in `ChildView.dismiss()` - we call `dismissSelf()` rather tha
 
 Why is `presenter` an `Optional`? This is because there is no way to extract the `UIViewController` from a SwiftUI view, in a vanilla setup. For _all_ of this to work, your app's first view controller _must_ be `CocoaHostingController` (SwiftUIX's custom subclass of `UIHostingController`). 
 
-### Why is my `presenter` nil`? 
+### Why is my `presenter` nil? 
 
 Note that `presenter` will **not** be available for sheets presented via the declarative, standard SwiftUI presentation modifiers. This means that any sheets presented via `View.sheet` controlled by a `Binding` will not have a `presenter` instance attached to them. The reason for this is that SwiftUIX has no way of injecting `CococaHostingController` into the existing sheet API, which is fixed and unoverridable.
