@@ -58,7 +58,7 @@ struct ChildView: View {
 
 ### Why use `dismissSelf()` over `dismiss()`?
 
-You'll notice that in `ChildView.dismiss()` - we call `dismissSelf()` rather than `dismiss()` on the `presenter`. This is because everytime a presenter presents an item - the item itself gets its very own presenter instance, that in turn allows _it_ to present items. `dismissSelf()` is sugar for `dynamicViewPresenter?.presenter?.dismiss()`. 
+You'll notice that in `ChildView.dismiss()` - we call `dismissSelf()` rather than `dismiss()` on the `presenter`. This is because everytime a presenter presents an item - the item itself gets its very own presenter instance, that in turn allows _it_ to present items. `dismissSelf()` is sugar for `presenter?.presenter?.dismiss()`. 
 
 ### Why is `presenter` optional?
 
